@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 8.5: Portfolio Completion - Teacher's Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #5d4e7a 0%, #8b7aa8 100%);
+            color: white;
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        .lesson-info {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.4rem;
+            margin-top: 1rem;
+        }
+        .nav-buttons a {
+            display: block;
+            padding: 0.4rem 0.6rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+        }
+        .nav-buttons a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .content {
+            padding: 2rem;
+        }
+        .section {
+            margin-bottom: 3rem;
+        }
+        .section h2 {
+            color: #5d4e7a;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #5d4e7a;
+        }
+        .section h3 {
+            color: #8b7aa8;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .section h4 {
+            color: #555;
+            font-size: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .highlight-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .highlight-box h4 {
+            color: #1976d2;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .warning-box h4 {
+            color: #e65100;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .tip-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tip-box h4 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .script-box {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        .script-label {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        p {
+            margin-bottom: 1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th {
+            background: #5d4e7a;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .answer-key {
+            background: #fce4ec;
+            border-left: 4px solid #e91e63;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .answer-key h4 {
+            color: #c2185b;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .example-box {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin: 1rem 0;
+        }
+        .example-box p {
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+        .timing-table td:first-child {
+            width: 100px;
+            font-weight: bold;
+            color: #5d4e7a;
+        }
+        blockquote {
+            background: #f5f5f5;
+            border-left: 4px solid #5d4e7a;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        .callout-box {
+            background: #ede7f6;
+            border: 2px solid #7e57c2;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        .callout-box p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #5e35b1;
+            margin: 0;
+        }
+        .rubric-box {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .rubric-box h4 {
+            color: #f57f17;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Lesson 8.5: Portfolio Completion</h1>
+            <div class="subtitle">Teacher's Guide | Project Day | Curriculum Capstone</div>
+            <span class="lesson-info">Chapter 8: Looking Forward | 50 min (potentially 2 periods)</span>
+            <nav class="nav-buttons">
+                <a href="#overview">Overview</a>
+                <a href="#pacing">Pacing</a>
+                <a href="#facilitation">Facilitation</a>
+                <a href="#assessment">Assessment</a>
+                <a href="#" onclick="window.print(); return false;" style="background: rgba(255,255,255,0.3);">🖨️ Print</a>
+            </nav>
+        </header>
+
+        <div class="content">
+            <!-- OVERVIEW SECTION -->
+            <section id="overview" class="section">
+                <h2>Lesson Overview</h2>
+
+                <h3>Purpose</h3>
+                <p>Students complete their reflection essays examining their creative process and what they learned through human-AI collaboration. This is the synthesis moment — where students step back from the creative work they've developed throughout the course and make sense of their experience in their own words.</p>
+
+                <h3>The Creative Project: Context</h3>
+                <p>Throughout this course, students have developed a substantial creative literary work in collaboration with their AI — a short story, novella, play, poetry collection, or other literary form of their choosing. This project modeled the kind of human-AI collaboration the course explores: the student provides vision, judgment, and authentic voice; the AI serves as a capable assistant for drafting, revision, feedback, and exploration.</p>
+                
+                <p>The project embodies the course's central insight: AI collaboration works best when the human brings something genuine — "gold in, platinum out." The final work reflects each student's voice, vision, and creative choices, developed through a process that leveraged AI's capabilities while maintaining human direction.</p>
+
+                <h3>Today's Focus</h3>
+                <p>The reflection essay is the primary work of this lesson. Students examine their collaboration process, identify where their authentic voice appears in the work, and articulate what they learned about AI, about their own creative process, and about human-AI collaboration.</p>
+
+                <div class="callout-box">
+                    <p>The reflection essay is written without AI assistance. This demonstrates that knowing when to work independently is itself part of AI literacy.</p>
+                </div>
+
+                <h3>The Curriculum's Meta-Takeaway</h3>
+                <p>This lesson plants the curriculum's most important meta-skill: <strong>knowing when to use AI and when to work independently is itself a skill</strong>. Across the entire curriculum, students have learned dozens of techniques for working <em>with</em> AI. This lesson teaches them the meta-skill: knowing when <em>not</em> to. The reflection essay is the deliberate practice ground for that judgment.</p>
+                <p>Students will leave the curriculum with detection skills (7.2-7.3), creation skills (7.4), verification skills (7.6), and ethical literacy (Chapters 4-6). But the meta-skill that ties everything together — recognizing which task calls for which approach — is what they practice today.</p>
+
+                <h3>The Through-Line from Earlier Lessons</h3>
+                <p>This lesson is the culmination of several threads:</p>
+                <ul>
+                    <li><strong>Lesson 6.7 (Imagination First, AI as Collaborator):</strong> Encouraged students to bring their imagination first, with AI as collaborator. This lesson takes that principle to its logical extreme — for this specific reflective writing, the work is solo.</li>
+                    <li><strong>Lesson 7.4 (Your Authentic Voice):</strong> Established that AI works best as a mirror — bring something, get something back. The reflection essay is where students identify their authentic voice in the creative work, drawing directly on 7.4's framework.</li>
+                    <li><strong>The 70% Rule arc:</strong> The rule was introduced earlier in the curriculum, complicated in 7.4 ("Beyond the 70% Rule"), and now culminates with one specific deliverable that is 100% the student's. The full arc closes here.</li>
+                    <li><strong>Lesson 7.3 (Invisibility Principle):</strong> Good writing disappears so the message lands. The reflection essay should let the student's voice come through, not get distracted by AI artifacts.</li>
+                </ul>
+
+                <h3>What Students Turn In</h3>
+                <ul>
+                    <li><strong>Completed creative work</strong> — The literary piece developed throughout the course</li>
+                    <li><strong>Reflection essay (500-750 words)</strong> — Written without AI assistance, turned in for a grade</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h4>The Reflection Essay as Portfolio Artifact</h4>
+                    <p>Worth flagging for assessment value: the reflection essay is the only piece of writing in the entire curriculum that we know was 100% the student's. When graders, college admissions reviewers, or future employers look at the portfolio, the reflection essay is the unmistakable proof of student authorship. It's the document that says <em>"I am the author who used AI; AI is not the author who used me."</em> That's a meaningful identity statement worth treating seriously.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>Connection to Course Arc</h4>
+                    <p>This lesson completes the creative project strand that has run alongside the course content. While students learned about AI capabilities, verification, authentic voice, and power structures, they were simultaneously <em>practicing</em> those concepts through their creative work. The reflection essay is where they synthesize that practice into understanding.</p>
+                </div>
+            </section>
+
+            <!-- PACING SECTION -->
+            <section id="pacing" class="section">
+                <h2>Pacing: Plan for Real Writing Time</h2>
+
+                <div class="warning-box">
+                    <h4>Realistic Time Assessment</h4>
+                    <p>A 500-750 word reflection essay in a 50-minute period works only if students arrive with their portfolios complete and have already been thinking about what they'd say. For most classes, that's optimistic. Plan accordingly.</p>
+                </div>
+
+                <h3>Option A: Two Class Periods (Recommended for Most Classes)</h3>
+                <p>This option lets the reflection essay get the time it deserves and accommodates students whose creative work isn't fully done.</p>
+                <table>
+                    <tr>
+                        <th>Day</th>
+                        <th>Activity</th>
+                    </tr>
+                    <tr>
+                        <td>Day 1</td>
+                        <td>Opening + introduction to reflection essay + students begin drafting (50 min). Students who finish creative work first start essay; others have time to wrap up the creative piece.</td>
+                    </tr>
+                    <tr>
+                        <td>Day 2</td>
+                        <td>Continue/complete reflection essay + field journal + sharing day prep (50 min). Submit at end.</td>
+                    </tr>
+                </table>
+
+                <h3>Option B: Single Period (If Students Are Fully Ready)</h3>
+                <p>This works only if students arrive with creative work fully completed and have had homework time to think about their reflection content. Tight but doable:</p>
+                <ul>
+                    <li>Opening + reflection guidelines (5 min)</li>
+                    <li>Writing time — students write reflection essays (35-40 min)</li>
+                    <li>Field journal + sharing day preview (5-10 min)</li>
+                </ul>
+
+                <h3>Option C: Single Period + Homework</h3>
+                <p>If you have one period but students aren't fully ready:</p>
+                <ul>
+                    <li>Opening + reflection guidelines (10 min)</li>
+                    <li>Drafting time — students start the essay (35 min)</li>
+                    <li>Field journal + sharing day preview (5 min)</li>
+                    <li>Students complete essay as homework before sharing days</li>
+                </ul>
+
+                <div class="tip-box">
+                    <h4>Decision Heuristic</h4>
+                    <p>If you ran the curriculum at standard pace and students have been keeping up: Option B may work. If pacing has been variable, or if some students still have creative work to finish: choose Option A. If you've already used your last available class period and homework is the only option: Option C, but communicate clearly that the homework expectation is the full 500-750 word essay.</p>
+                </div>
+
+                <h3>Planning for Sharing Days</h3>
+                <p>Before this lesson, determine:</p>
+                <ul>
+                    <li><strong>How much time per student?</strong> — Depends on class size. Calculate: (available minutes − opening/closing) ÷ (number of presenters per day)</li>
+                    <li><strong>How will you divide the class?</strong> — Volunteers first? Alphabetical? Random? Half today, half tomorrow?</li>
+                    <li><strong>How many days?</strong> — Two is standard, but adjust based on class size</li>
+                    <li><strong>Will you invite guests?</strong> — Other teachers, parents, administrators? Decide early so students know who their audience will be.</li>
+                </ul>
+                <p>Communicate the time limit to students today so they can prepare appropriately.</p>
+            </section>
+
+            <!-- PREPARATION SECTION -->
+            <section id="preparation" class="section">
+                <h2>Preparation</h2>
+
+                <h3>Before Class</h3>
+                <ul>
+                    <li>Confirm submission process (digital platform, paper copies, etc.)</li>
+                    <li>Decide on deadline (end of class, end of day, before sharing days)</li>
+                    <li>Determine how you'll handle the "no AI assistance" rule (see below)</li>
+                    <li>Prepare to answer questions about the reflection essay guidelines</li>
+                    <li>Have the sharing day format ready to preview</li>
+                </ul>
+
+                <h3>Materials Needed</h3>
+                <ul>
+                    <li>Student access to their creative work files</li>
+                    <li>Reflection essay guidelines (in lesson or posted)</li>
+                    <li>Submission mechanism ready</li>
+                    <li>Field journals</li>
+                </ul>
+
+                <h3>Room Setup</h3>
+                <p>Individual work stations. Students need space to focus on writing. This is a quiet work period, not collaborative.</p>
+
+                <div class="warning-box">
+                    <h4>The "No AI" Rule: How to Defend It</h4>
+                    <p>Some students will protest. They've been using AI all semester; suddenly being told not to feels arbitrary. Be ready with the rationale, which is pedagogical, not punitive:</p>
+                    <p><em>"AI doesn't know what you experienced. It can't tell you what surprised you, what frustrated you, what made you proud. Only you know that. Reflecting on your own experience is exactly the kind of work where AI assistance defeats the purpose. This is also a demonstration of the curriculum's most important point: knowing when to use AI and when not to is itself a skill. Today, you practice that skill."</em></p>
+                    <p>If a student is genuinely stuck on getting started (not avoiding the work but blocked), it's fine to offer a verbal prompt: <em>"Just describe what you actually did. Start with the first time you sat down to work on this project. Then keep going."</em> That's coaching, not AI assistance.</p>
+                </div>
+            </section>
+
+            <!-- FACILITATION SECTION -->
+            <section id="facilitation" class="section">
+                <h2>Facilitation Guide</h2>
+
+                <h3>Timing Overview (Single-Period Version)</h3>
+                <table class="timing-table">
+                    <tr>
+                        <th>Time</th>
+                        <th>Activity</th>
+                    </tr>
+                    <tr>
+                        <td>5 min</td>
+                        <td>Opening: Review reflection essay requirements; clarify expectations</td>
+                    </tr>
+                    <tr>
+                        <td>35-40 min</td>
+                        <td>Work session: Students write reflection essays</td>
+                    </tr>
+                    <tr>
+                        <td>5 min</td>
+                        <td>Closing: Preview sharing days; confirm submission; field journal</td>
+                    </tr>
+                </table>
+
+                <h3>Opening (5 minutes)</h3>
+                
+                <div class="script-box">
+                    <div class="script-label">Opening Frame</div>
+                    <p>"You've spent weeks developing a creative work with your AI's assistance. Today you step back and make sense of that experience. The reflection essay is where you examine what happened — how you collaborated, where your voice shows up, what you learned. This is individual work. Write it in your own words, without your AI's help. Not because AI assistance is bad, but because this particular task — reflecting on your own experience — is something only you can do."</p>
+                </div>
+
+                <p>Review the three parts of the reflection essay:</p>
+                <ul>
+                    <li><strong>Part A: The Collaboration</strong> — How did you work together? What worked well? What didn't?</li>
+                    <li><strong>Part B: Your Voice</strong> — Where do you see your authentic voice? How did you handle moments when the AI's output didn't feel like you?</li>
+                    <li><strong>Part C: What You Learned</strong> — About AI, about your own process, about collaboration going forward</li>
+                </ul>
+
+                <p>Clarify logistics: word count (500-750), deadline, submission method.</p>
+
+                <div class="highlight-box">
+                    <h4>The Connection Back to 7.4</h4>
+                    <p>If you taught Lesson 7.4 (Your Authentic Voice), this is the moment to surface the connection. Part B of the reflection essay echoes 7.4's framework directly — "where do you see your voice most clearly?" is the same question students answered for their work-in-progress in 7.4. Now they answer it for the finished work. <em>"Remember when you analyzed your own creative project in 7.4 — finding the passages that felt most you? Now you're doing that for the finished piece. You already have practice at this."</em></p>
+                </div>
+
+                <h3>Work Session (35-40 minutes)</h3>
+                
+                <p>This is quiet, focused work time. Students write their reflection essays.</p>
+
+                <p><strong>Your role during this time:</strong></p>
+                <ul>
+                    <li>Circulate to answer questions about the guidelines</li>
+                    <li>Encourage students who seem stuck ("Start with Part A — just describe what you did")</li>
+                    <li>Gently remind students of word count if they seem to be writing excessively or too briefly</li>
+                    <li>If students finish early, they can begin presentation prep or work on field journal</li>
+                </ul>
+
+                <div class="tip-box">
+                    <h4>Common Questions</h4>
+                    <p><strong>"Can I use my AI to check grammar?"</strong> — Ideally, no. Light proofreading is fine, but the thinking and writing should be theirs. If a student has significant writing challenges (IEP, ELL, etc.), use your judgment about appropriate accommodations.</p>
+                    <p><strong>"What if I didn't struggle with anything?"</strong> — Everyone has something to reflect on. Maybe the collaboration was smooth — what made it work? Maybe they learned their voice is stronger than they thought. Prompt them to look at Part C.</p>
+                    <p><strong>"How honest should I be?"</strong> — Very. Genuine reflection about struggles is as valuable as reflection about successes. You're not grading them on having a perfect experience.</p>
+                    <p><strong>"What if I used different AIs throughout the project?"</strong> — Great. Reflect on what was different about each. Did Claude help with different things than ChatGPT? That's exactly the kind of nuanced reflection the essay invites.</p>
+                </div>
+
+                <h3>Closing (5 minutes)</h3>
+
+                <p>Preview the sharing days:</p>
+                <ul>
+                    <li>Format: brief introduction, selected excerpt, one reflection</li>
+                    <li>Time per student: [announce based on your calculation]</li>
+                    <li>When: tomorrow and [next day]</li>
+                    <li>Preparation is optional — some students prefer notes, others prefer spontaneity</li>
+                </ul>
+
+                <p>Confirm submission process and deadline.</p>
+
+                <div class="script-box">
+                    <div class="script-label">Closing</div>
+                    <p>"You've worked on this project for weeks. Tomorrow we get to hear each other's voices. That's a celebration — not an evaluation. Come ready to share something you're proud of, and ready to appreciate what your classmates share."</p>
+                </div>
+
+                <p>Assign field journal (can be completed now if time, or as homework).</p>
+
+                <div class="tip-box">
+                    <h4>The Emotional Texture of This Moment</h4>
+                    <p>This is the final project day of a long curriculum. Students will arrive with a mix of feelings — pride in what they made, relief that it's almost done, anxiety about sharing, and for some, sadness that the curriculum is ending. You may notice quieter behavior than usual, or unexpectedly emotional responses. That's all normal. The work itself helps — focused writing tends to settle anxious energy. Honor whatever shows up; you don't need to make a big deal of it.</p>
+                </div>
+            </section>
+
+            <!-- ASSESSMENT SECTION -->
+            <section id="assessment" class="section">
+                <h2>Assessment Guidance</h2>
+
+                <h3>The Reflection Essay</h3>
+                <p>The reflection essay is turned in for a grade. This is assessment of students' ability to reflect on their creative process and articulate what they learned — not assessment of the creative work itself. The key word is <strong>metacognitive</strong>: you're evaluating quality of self-awareness, not quality of literary polish.</p>
+
+                <div class="rubric-box">
+                    <h4>Suggested Assessment Criteria</h4>
+                    <p><strong>Completeness (addresses all three parts):</strong></p>
+                    <ul>
+                        <li>Part A: Describes the collaboration process with specific examples</li>
+                        <li>Part B: Identifies authentic voice in the work; addresses moments of misalignment</li>
+                        <li>Part C: Articulates learning about AI, about self, about collaboration</li>
+                    </ul>
+                    <p><strong>Depth of Reflection:</strong></p>
+                    <ul>
+                        <li>Goes beyond surface description to genuine analysis</li>
+                        <li>Shows evidence of thinking, not just reporting</li>
+                        <li>Connects experience to course concepts (where natural)</li>
+                    </ul>
+                    <p><strong>Authenticity:</strong></p>
+                    <ul>
+                        <li>Sounds like the student's voice, not AI-generated</li>
+                        <li>Includes specific details only the student would know</li>
+                        <li>Honest about struggles and successes</li>
+                    </ul>
+                </div>
+
+                <h3>What Strong Reflection Essays Include</h3>
+                <ul>
+                    <li><strong>Specific examples</strong> — Not "the AI helped with dialogue" but "When I was stuck on the confrontation scene, I asked my AI to generate three different versions of how Maya might respond. None of them were quite right, but the second one had a phrase — 'I'm not angry, I'm disappointed' — that I built on."</li>
+                    <li><strong>Honest assessment</strong> — What didn't work, not just what worked. Where they had to push back against the AI's suggestions. What surprised them about the process.</li>
+                    <li><strong>Connection to voice</strong> — Specific moments in the creative work where they see their voice. Moments where the AI's output felt "off" and how they handled it.</li>
+                    <li><strong>Genuine learning</strong> — Not generic statements about AI, but specific insights: "I learned that my AI is better at generating options than at choosing between them. I still have to be the one who decides."</li>
+                </ul>
+
+                <h3>What Weaker Reflection Essays Look Like</h3>
+                <ul>
+                    <li>Generic descriptions without specific examples</li>
+                    <li>Reads like it could have been written without doing the project</li>
+                    <li>No mention of challenges or learning — everything was easy and great</li>
+                    <li>Sounds suspiciously polished in a way that suggests AI assistance</li>
+                    <li>Doesn't actually address the three parts</li>
+                </ul>
+
+                <div class="warning-box">
+                    <h4>Detecting AI-Written Reflection Essays</h4>
+                    <p>Students were instructed to write without AI assistance. Indicators that a reflection may have been AI-generated:</p>
+                    <ul>
+                        <li>Lacks specific details about their actual project</li>
+                        <li>Uses generic language that could apply to any student</li>
+                        <li>Has the characteristic "polish" of AI writing without the student's voice (the artifacts students learned to detect in 7.3)</li>
+                        <li>Doesn't mention specific struggles or surprises (AI tends to be relentlessly positive)</li>
+                    </ul>
+                    <p>If you suspect AI assistance, a conversation with the student is more productive than accusation. Ask them to talk through their reflection orally — genuine reflection can be articulated; fabricated reflection cannot. <em>"Tell me about a moment when your AI's suggestion didn't feel right."</em> Students who genuinely reflected can answer; students who used AI to generate the essay often cannot.</p>
+                </div>
+
+                <h3>The Creative Work</h3>
+                <p>Assessment of the creative work itself is at your discretion. Options include:</p>
+                <ul>
+                    <li><strong>Completion-based:</strong> Did the student complete a substantial creative work?</li>
+                    <li><strong>Process-based:</strong> Does the work show evidence of revision and development over time?</li>
+                    <li><strong>Quality-based:</strong> Traditional assessment of creative writing quality</li>
+                    <li><strong>Portfolio-based:</strong> The reflection essay and creative work assessed together</li>
+                </ul>
+                <p>Whatever approach you choose, remember that the creative project was about practicing human-AI collaboration, not producing professional-quality literature. Students were learning a process.</p>
+            </section>
+
+            <!-- CHALLENGES SECTION -->
+            <section id="challenges" class="section">
+                <h2>Potential Challenges</h2>
+
+                <h3>Challenge: Student hasn't finished their creative work</h3>
+                <p><strong>Response:</strong> They can still write the reflection essay based on the work they've done. Encourage them to be honest in Part A about where they are and why. The reflection is about the process, not the completeness of the product. Determine separately how to handle the incomplete creative work for grading purposes.</p>
+
+                <h3>Challenge: Student is anxious about sharing</h3>
+                <p><strong>Response:</strong> Reassure them that preparation is optional and they control what they share. They can choose an excerpt they feel comfortable with. They can read rather than perform. The atmosphere is celebration, not evaluation. If anxiety is severe, speak with them privately about accommodations.</p>
+
+                <h3>Challenge: Student doesn't want to share at all</h3>
+                <p><strong>Response:</strong> Some students may have written deeply personal work or have presentation anxiety that makes sharing genuinely hard. Options to consider:</p>
+                <ul>
+                    <li>They share only the scenario/genre summary, not an excerpt</li>
+                    <li>They submit a written version of what they would have shared</li>
+                    <li>They share with you privately rather than the class</li>
+                    <li>A trusted peer reads the excerpt while the student introduces it</li>
+                </ul>
+                <p>The point of sharing is celebrating completion, not enforcing public exposure. Find a way that honors both the student and the moment.</p>
+
+                <h3>Challenge: Student wants to use the AI for the reflection essay</h3>
+                <p><strong>Response:</strong> Reiterate the rationale: the AI doesn't know their experience. This is a "when to work independently" moment — demonstrating AI literacy includes knowing when not to use AI. If they're struggling to start, offer prompts: "Just describe what you actually did. Start with the first time you sat down to work on this project."</p>
+
+                <h3>Challenge: Student's reflection is too short</h3>
+                <p><strong>Response:</strong> Ask prompting questions: "You said the AI helped with dialogue — can you give me a specific example? What did that actually look like?" Often brief essays indicate the student hasn't reflected deeply yet, not that they have nothing to say.</p>
+
+                <h3>Challenge: Student's reflection is suspiciously polished</h3>
+                <p><strong>Response:</strong> Ask them to talk through their reflection orally. "Tell me about a moment when your AI's suggestion didn't feel right." Students who genuinely reflected can discuss their experience; students who used AI to generate the essay often cannot. Address with curiosity, not accusation.</p>
+
+                <h3>Challenge: Student feels their work is "less than" classmates'</h3>
+                <p><strong>Response:</strong> Common at the end of any creative project, especially before sharing. The reflection essay isn't a competition; neither is the sharing day. Each student followed their own collaboration with the tools they had. <em>"You wrote something that didn't exist before. That's the only standard that matters today."</em></p>
+
+                <h3>Challenge: Running out of time</h3>
+                <p><strong>Response:</strong> If students need more time, the reflection essay can be completed as homework before sharing days. The in-class time should prioritize getting substantial work done; it doesn't have to be completed in one period. Consider Option A (two periods) if your schedule allows.</p>
+            </section>
+
+            <!-- LOOKING AHEAD SECTION -->
+            <section id="looking-ahead" class="section">
+                <h2>Looking Ahead</h2>
+
+                <h3>The Three-Lesson Arc</h3>
+                <table>
+                    <tr>
+                        <th>Lesson</th>
+                        <th>Focus</th>
+                    </tr>
+                    <tr>
+                        <td>8.5 (Today)</td>
+                        <td>Portfolio Completion — Reflection essay (graded); final creative work</td>
+                    </tr>
+                    <tr>
+                        <td>8.6</td>
+                        <td>Sharing Day 1 — Half class presents; celebration format</td>
+                    </tr>
+                    <tr>
+                        <td>8.7</td>
+                        <td>Sharing Day 2 + Course Reflection — Remaining presentations; collective reflection; course closing</td>
+                    </tr>
+                </table>
+
+                <h3>Preparing for Sharing Days</h3>
+                <p>Before the next lesson:</p>
+                <ul>
+                    <li>Determine presentation order (or method for determining it)</li>
+                    <li>Calculate time per student based on class size</li>
+                    <li>Communicate time limits to students if not done today</li>
+                    <li>Prepare to model appreciative responses after the first presentation</li>
+                    <li>Consider room arrangement for presentations</li>
+                    <li>Decide whether to invite guests (other teachers, admin, parents)</li>
+                </ul>
+
+                <h3>Closing the Curriculum Well</h3>
+                <p>This is the lesson before the curriculum's final two days. Students have been on a long journey — through Chapter 4's bias work, Chapter 5's prediction lessons, Chapter 6's high-stakes decision content, Chapter 7's media and detection work, and now Chapter 8's looking-forward synthesis. Some end-of-curriculum framings worth considering:</p>
+                <ul>
+                    <li><strong>Acknowledgment of what they accomplished:</strong> They didn't just learn about AI; they used it consistently across a multi-month creative project. That's substantial work.</li>
+                    <li><strong>Framing for what comes next:</strong> The skills they built — detection, verification, authentic voice, knowing when to work independently — transfer to college, career, civic life. Name this explicitly.</li>
+                    <li><strong>The identity statement:</strong> They've practiced being someone who uses AI as a tool while remaining the author of their own work. That's a stance, not just a skill set.</li>
+                    <li><strong>Permission to keep evolving:</strong> AI will keep changing. The frameworks will need to adapt. Students aren't being sent out with finished knowledge — they're being sent out with the meta-skill of evaluating new AI tools as they appear.</li>
+                </ul>
+
+                <div class="script-box">
+                    <div class="script-label">Bridge to Sharing Days</div>
+                    <p>"Tomorrow begins the celebration. You've each created something that didn't exist before — something that reflects your voice, developed through a process of human-AI collaboration that you now understand from the inside. Come ready to share, and ready to appreciate."</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+</body>
+</html>
